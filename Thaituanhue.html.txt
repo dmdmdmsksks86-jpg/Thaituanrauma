@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Hub Pro</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  font-size: 40px;
+  color: #38bdf8;
+}
+
+header p {
+  opacity: 0.7;
+  margin-top: 10px;
+}
+
+/* SEARCH */
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin: 20px;
+}
+
+.search-box input {
+  padding: 12px;
+  width: 300px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+/* GRID */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  background: rgba(56,189,248,0.2);
+  border-color: #38bdf8;
+}
+
+.card a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.6;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🔥 GAME HUB PRO</h1>
+  <p>Chơi game nhanh - đẹp - mượt</p>
+</header>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="Tìm game...">
+</div>
+
+<div class="container" id="gameList">
+
+  <div class="card"><a href="https://www.roblox.com" target="_blank">🎮 Roblox</a></div>
+  <div class="card"><a href="https://poki.com" target="_blank">🕹️ Poki</a></div>
+  <div class="card"><a href="https://crazygames.com" target="_blank">⚡ CrazyGames</a></div>
+  <div class="card"><a href="https://miniclip.com" target="_blank">🏆 Miniclip</a></div>
+  <div class="card"><a href="https://itch.io" target="_blank">🎯 Itch.io</a></div>
+  <div class="card"><a href="https://games.crazygames.com" target="_blank">🚀 More Games</a></div>
+
+</div>
+
+<footer>
+Made by You ⚡
+</footer>
+
+<script>
+// search filter
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("input", () => {
+  const value = search.value.toLowerCase();
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(value) ? "block" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
